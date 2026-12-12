@@ -1,0 +1,23 @@
+[package]
+name = "juicer-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Rust reimplementation of juicer_tools (pre/dump/validate) producing byte-identical .hic v8 files"
+license = "MIT"
+authors = ["poreCXL contributors"]
+readme = "README.md"
+keywords = ["hic", "hi-c", "juicer", "bioinformatics", "genomics"]
+categories = ["science", "command-line-utilities"]
+# Keep build output and scratch test files out of a published crate.
+exclude = ["real.hic", "target/*"]
+
+# Self-contained: do not get absorbed into the parent crate's implicit workspace.
+[workspace]
+
+[dependencies]
+anyhow = "1"
+# default-features=false + "zlib" => use the system libz (libz-sys) instead of
+# the pure-Rust miniz_oxide backend.  This matters: the .hic block payloads are
+# raw zlib streams at level 6, and we must reproduce them byte-for-byte.
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
