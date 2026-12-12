@@ -1,4 +1,4 @@
-# Ruicertools （juicer-rs） :10x speed improvement over the original
+# Ruicertools （juicer-rs）
 
 A Rust reimplementation of `juicer_tools`, built so that the `.hic` files it
 writes are **byte-for-byte identical** to those produced by
