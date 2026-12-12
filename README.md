@@ -1,8 +1,5 @@
 # Ruicertools （juicer-rs）
 
-A Rust reimplementation of `juicer_tools`, built so that the `.hic` files it
-writes are **byte-for-byte identical** to those produced by
-`juicer_tools 1.22.01` (upstream `aidenlab/Juicebox` tag `1.22`).
 
 Compatibility at the level of `dump` output is *not* sufficient: third-party
 readers depend on the physical record order in the Body and on the exact zlib
